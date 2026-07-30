@@ -91,7 +91,10 @@ function runWasm() {
     // Node WASI module optional or unavailable
   }
 
-  const wasmPath = path.join(__dirname, '../lib/pphlx.wasm');
+  let wasmPath = path.join(__dirname, 'pphlx.wasm');
+  if (!fs.existsSync(wasmPath)) {
+    wasmPath = path.join(__dirname, '../lib/pphlx.wasm');
+  }
   if (!fs.existsSync(wasmPath)) {
     console.error(`[pphlx] Error: Compiler binary or WASM file not found at ${wasmPath}`);
     process.exit(1);
