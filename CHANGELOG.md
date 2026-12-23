@@ -5,6 +5,20 @@ All notable changes to the PPHLX Node.js compiler CLI will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-23
+
+### Added
+- **Native Desktop Build Engine (`--target desktop`)**: Configurable `output.desktop` (`title`, `width`, `height`, `appName`, `icon`, `runtime: 'static' | 'php'`), Per-Monitor DPI Awareness v2, writable WebView2 `DataPath`, and `minimize()` / `maximize()` window bindings on Windows.
+- **Pure-Go Windows PE `.rsrc` Icon Embedding**: Embeds `.ico` directly or auto-converts `.png` to multi-size (`16`, `32`, `48`, `256` px) PNG-in-ICO frames directly into the compiled `.exe` with zero external tools.
+- **Framework Signature**: Automatic `<!-- Built with PPHLX v2.0.0 · https://pphlx.org -->` comment and `<meta name="generator" content="PPHLX v2.0.0">` tag (opt-out with `generator: false`).
+- **Full `php-cgi` (`net/http/cgi`) Router**: Embedded docroot execution and `index.html` → `index.php` fallback for both `desktop` (`runtime: 'php'`) and `standalone`.
+
+### Fixed
+- `desktop` static mode emits `.html` with `-H=windowsgui -s -w` (no CMD flash) and builds inside temp staging dirs.
+- Synchronized all multi-platform binaries (`win`, `linux`, `macos`, `wasm`) to `v2.0.0`.
+
+---
+
 ## [1.1.9] - 2026-09-14
 
 ### Added
