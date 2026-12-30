@@ -5,6 +5,21 @@ All notable changes to the PPHLX Node.js compiler CLI will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-30
+
+### Added
+- **Native `.md` & `.mdhx` Compilation Engine**: Pure-Go, zero-dependency Markdown compiler with YAML frontmatter, heading slugs/TOC extraction, fenced code highlights, callout directives (`:::note`/`:::tip`/`:::caution`), GFM task lists and tables, safe plain `.md` (no PHP execution), `.mdhx` component/PHP/layout support, and `content-manifest.json` generation (plus live in-memory `/content-manifest.json` in `pphlx dev`).
+- **Beacon Documentation Template (`templates/beacon`)**: Official zero-Node docs template registered in `templates/template.json` with splash and 3-column docs layouts, instant search, theme toggle, 7 components, and `.md`/`.mdhx` starter pages.
+
+### Changed
+- Removed `pphlx-` prefix from `minimal`, `spark`, and `beacon` template package names and bumped template `"pphlx"` dependencies to `2.0.1`.
+- Synchronized all multi-platform binaries (`win`, `linux`, `macos`, `wasm`) to `v2.0.1`.
+
+### Fixed
+- Escaped `?>` in plain `.md`, stashed `.mdhx` code spans/fences before template evaluation, fixed escaped `\|` pipes in table rows, and aligned `content-manifest.json` URLs with `.html`/`.php` disk output.
+
+---
+
 ## [2.0.0] - 2026-12-23
 
 ### Added

@@ -1,6 +1,6 @@
 {
   "name": "pphlx",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "High-performance Monolithic Web Compiler and PHP Hydration CLI",
   "main": "bin/pphlx.js",
   "bin": {
